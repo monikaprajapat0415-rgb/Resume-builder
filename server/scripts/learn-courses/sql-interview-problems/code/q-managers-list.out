@@ -1,0 +1,15 @@
+employee    | manager
+Meera Joshi | NULL
+Arjun Rao   | Meera Joshi
+Sara Khan   | Meera Joshi
+Liam Brown  | Arjun Rao
+Nia Okoye   | Arjun Rao
+Omar Ali    | Meera Joshi
+Priya Nair  | Omar Ali
+Tom Hill    | Omar Ali
+Zoe Park    | Omar Ali
+Ravi Menon  | Meera Joshi
+Ella Stone  | Ravi Menon
+Dev Patel   | Meera Joshi
+Chloe Wu    | Dev Patel
+Jack Reed   | Dev Patel

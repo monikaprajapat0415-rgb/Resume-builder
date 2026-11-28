@@ -1,0 +1,2 @@
+EXPLAIN QUERY PLAN
+SELECT * FROM sales WHERE employee_id = 6;

@@ -1,0 +1,10 @@
+dept        | name        | salary | rnk
+Engineering | Meera Joshi | 150000 | 1
+Engineering | Nia Okoye   | 130000 | 2
+Finance     | Dev Patel   | 100000 | 1
+Finance     | Chloe Wu    | 72000  | 2
+HR          | Ravi Menon  | 90000  | 1
+HR          | Ella Stone  | 55000  | 2
+Sales       | Omar Ali    | 110000 | 1
+Sales       | Priya Nair  | 70000  | 2
+Sales       | Tom Hill    | 70000  | 2

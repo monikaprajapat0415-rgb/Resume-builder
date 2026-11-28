@@ -1,0 +1,2 @@
+plain | with_decimal | with_cast
+3     | 3.5          | 3.5

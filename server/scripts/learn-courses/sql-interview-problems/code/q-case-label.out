@@ -1,0 +1,15 @@
+name        | salary | band
+Meera Joshi | 150000 | senior band
+Nia Okoye   | 130000 | senior band
+Arjun Rao   | 120000 | senior band
+Sara Khan   | 120000 | senior band
+Omar Ali    | 110000 | mid band
+Dev Patel   | 100000 | mid band
+Liam Brown  | 95000  | mid band
+Ravi Menon  | 90000  | mid band
+Chloe Wu    | 72000  | entry band
+Priya Nair  | 70000  | entry band
+Tom Hill    | 70000  | entry band
+Zoe Park    | 65000  | entry band
+Ella Stone  | 55000  | entry band
+Jack Reed   | NULL   | unknown
