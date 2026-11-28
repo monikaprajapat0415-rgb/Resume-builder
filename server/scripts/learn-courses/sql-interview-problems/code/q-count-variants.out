@@ -1,0 +1,2 @@
+all_rows | with_salary | departments_used | avg_ignoring_null | avg_if_null_counted
+14       | 13          | 4                | 95923             | 89071

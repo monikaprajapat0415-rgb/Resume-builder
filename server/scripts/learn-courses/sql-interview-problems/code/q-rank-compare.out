@@ -1,0 +1,6 @@
+name        | salary | row_num | rnk | dense_rnk
+Meera Joshi | 150000 | 1       | 1   | 1
+Nia Okoye   | 130000 | 2       | 2   | 2
+Arjun Rao   | 120000 | 3       | 3   | 3
+Sara Khan   | 120000 | 4       | 3   | 3
+Liam Brown  | 95000  | 5       | 5   | 4

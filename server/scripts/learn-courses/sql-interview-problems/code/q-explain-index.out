@@ -1,0 +1,2 @@
+plan
+SEARCH sales USING INDEX idx_sales_employee (employee_id=?)

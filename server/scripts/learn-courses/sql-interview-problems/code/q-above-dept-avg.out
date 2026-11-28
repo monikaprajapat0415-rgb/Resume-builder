@@ -1,0 +1,6 @@
+name        | dept        | salary | dept_avg
+Meera Joshi | Engineering | 150000 | 123000
+Nia Okoye   | Engineering | 130000 | 123000
+Dev Patel   | Finance     | 100000 | 86000
+Ravi Menon  | HR          | 90000  | 72500
+Omar Ali    | Sales       | 110000 | 78750
