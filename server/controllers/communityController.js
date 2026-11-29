@@ -7,6 +7,7 @@ import User from "../models/User.js";
 import Course from "../models/Course.js";
 import Lesson from "../models/Lesson.js";
 import { slugify } from "../utils/slugify.js";
+import { getToolSettings } from "./toolSettingsController.js";
 import { canPreview } from '../utils/preview.js';
 import { cleanPublishAt } from '../utils/publishAt.js';
 import {
@@ -170,6 +171,18 @@ export const getTech = async (req, res) => {
         const v = await loadTech(String(req.params.tech || '').toLowerCase());
         if (!v) return res.status(404).json({ message: 'No questions for this technology yet' });
         return res.status(200).json(v);
+    } catch (e) { return fail(res, e); }
+};
+// Material for the "cheat sheet PDF" button: question, category, level and the START of the model answer only (the PDF links to the full answers).
+export const getCheatSheet = async (req, res) => {
+    try {
+        if ((await getToolSettings()).cheatSheetTool === false) return res.status(403).json({ message: 'The cheat sheet download is switched off' });
+        const tech = (await loadTechs()).find((t) => t.slug === String(req.params.tech || '').toLowerCase());
+        if (!tech) return res.status(404).json({ message: 'No questions for this technology yet' });
+        const rows = await InterviewQuestion.find({ published: true, $expr: { $eq: [{ $toLower: { $trim: { input: { $ifNull: [{ $arrayElemAt: ['$tags', 0] }, ''] } } } }, tech.key] } })
+            .sort({ category: 1, order: 1, createdAt: 1 }).limit(1000).select('question category level modelAnswer').lean();
+        res.set('Cache-Control', 'public, max-age=300');
+        return res.status(200).json({ tech: { slug: tech.slug, name: tech.name }, questions: rows.filter((q) => q.modelAnswer).map((q) => ({ question: q.question, category: q.category, level: q.level, modelAnswer: String(q.modelAnswer).slice(0, 900) })) });
     } catch (e) { return fail(res, e); }
 };
 export const getQuestion = async (req, res) => {

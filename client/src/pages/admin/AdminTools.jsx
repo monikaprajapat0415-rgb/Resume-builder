@@ -7,6 +7,7 @@ import { invalidateToolSettings } from '../../utils/toolSettings'
 import CAREER from '../../content/careerTools.json'
 
 const EXTRAS = [
+  { flag: 'cheatSheetTool', name: 'Interview cheat sheet PDF', where: 'The "Download cheat sheet (PDF)" button on each technology page under /jobs/interview-questions/tech/. The PDF is built in the visitor\'s browser from the published questions and links back to the page.' },
   { flag: 'trackerTool', name: 'Job application tracker', where: 'The Applications board for signed-in users at /app/tracker and the "Track my job applications" link in their dashboard. Hiding it keeps saved jobs; they come back when you switch it on.' },
   { flag: 'planTool', name: 'Roadmap study plan', where: 'The "Make my study plan" box on every roadmap page (/roadmaps/...). Runs in the browser, nothing is stored.' },
 ]
