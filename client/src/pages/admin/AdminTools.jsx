@@ -7,6 +7,8 @@ import { invalidateToolSettings } from '../../utils/toolSettings'
 import CAREER from '../../content/careerTools.json'
 
 const EXTRAS = [
+  { flag: 'jobsInSitemap', name: 'List job pages in the sitemap', where: 'On: the sitemap lists /jobs, the country job pages (/jobs/in/...) and jobs posted by employers. Off (now): none of them are listed; the pages stay online and Google can still reach them through links. Interview questions, salaries and company reviews are always listed. Imported jobs are never listed.' },
+  { flag: 'closedJobs410', name: 'Closed imported jobs answer 410 Gone', where: 'The page of a closed job that was imported from another site (not jobs posted by employers here). On: it answers 410 Gone, which tells Google it is gone for good. Off: it answers 404 as before. Open jobs are never affected.' },
   { flag: 'cheatSheetTool', name: 'Interview cheat sheet PDF', where: 'The "Download cheat sheet (PDF)" button on each technology page under /jobs/interview-questions/tech/. The PDF is built in the visitor\'s browser from the published questions and links back to the page.' },
   { flag: 'trackerTool', name: 'Job application tracker', where: 'The Applications board for signed-in users at /app/tracker and the "Track my job applications" link in their dashboard. Hiding it keeps saved jobs; they come back when you switch it on.' },
   { flag: 'planTool', name: 'Roadmap study plan', where: 'The "Make my study plan" box on every roadmap page (/roadmaps/...). Runs in the browser, nothing is stored.' },

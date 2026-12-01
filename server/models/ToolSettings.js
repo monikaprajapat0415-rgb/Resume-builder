@@ -15,6 +15,8 @@ const ToolSettingsSchema = new mongoose.Schema({
     splitPdfTool: { type: Boolean, default: true },      // /products/split-pdf (runs in the browser)
     reducePdfTool: { type: Boolean, default: true },     // /products/reduce-pdf-size (runs in the browser)
     photoResizerTool: { type: Boolean, default: true },  // /products/photo-signature-resizer (runs in the browser)
+    jobsInSitemap: { type: Boolean, default: false },    // list /jobs, the country landing pages and employer jobs in the sitemap (off: the sitemap has no job pages)
+    closedJobs410: { type: Boolean, default: true },     // a closed imported job's page answers 410 Gone (instead of 404) so Google drops it sooner
     cheatSheetTool: { type: Boolean, default: true },    // the "Download cheat sheet (PDF)" button on each interview technology page
     trackerTool: { type: Boolean, default: true },       // the Applications board in the signed-in dashboard
     trackerMaxPerUser: { type: Number, default: 200, min: 10, max: 2000 }, // jobs one user can keep on the board
