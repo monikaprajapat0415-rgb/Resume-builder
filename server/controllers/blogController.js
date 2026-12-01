@@ -137,7 +137,7 @@ export const getBlogSitemapXml = async (req, res) => {
         const toolsOn = await getToolSettings();
         const urls = [
             ...((await isPlanEnabled()) ? [entry('/pricing', STATIC_LASTMOD, 'monthly')] : []),
-            ...STATIC_ROUTES.filter((p) => (toolsOn.imageEnhancer || p !== '/products/image-enhancer') && !hiddenCareerPaths(toolsOn).includes(p)).map((p) => entry(p, STATIC_LASTMOD, p === '/' ? 'daily' : 'weekly')),
+            ...STATIC_ROUTES.filter((p) => (toolsOn.imageEnhancer || p !== '/products/image-enhancer') && !hiddenCareerPaths(toolsOn).includes(p) && (toolsOn.jobsInSitemap || p !== '/jobs')).map((p) => entry(p, STATIC_LASTMOD, p === '/' ? 'daily' : 'weekly')),
             ...posts.map((post) => {
                 const img = absUrl(post.coverImage);
                 return entry(`/blog/${post.slug}`, post.modifiedAt || post.date, 'monthly',
@@ -160,9 +160,9 @@ export const getBlogSitemapXml = async (req, res) => {
             ...community.salaries.map((x) => entry(`/jobs/salaries/${x.slug}`, x.at, 'monthly')),
             ...(community.companies.length ? [entry('/jobs/company-reviews', Math.max(...community.companies.map((x) => +new Date(x.at))), 'weekly')] : []),
             ...community.companies.map((x) => entry(`/jobs/company-reviews/${x.slug}`, x.at, 'monthly')),
-            ...(newestJob ? [entry('/jobs', newestJob.updatedAt || new Date(), 'daily')] : []),
-            ...landing.map((l) => entry(l.path, l.when || new Date(), 'daily')),
-            ...jobs.map((j) => entry(`/jobs/${j.slug}`, j.updatedAt || j.postedAt, 'weekly')),
+            ...(toolsOn.jobsInSitemap && newestJob ? [entry('/jobs', newestJob.updatedAt || new Date(), 'daily')] : []),
+            ...(toolsOn.jobsInSitemap ? landing : []).map((l) => entry(l.path, l.when || new Date(), 'daily')),
+            ...(toolsOn.jobsInSitemap ? jobs : []).map((j) => entry(`/jobs/${j.slug}`, j.updatedAt || j.postedAt, 'weekly')),
             ...cats.filter((c) => newest[c.slug]).map((c) => entry(`/blog/category/${c.slug}`, newest[c.slug], 'weekly')),
             ...products.map((product) => entry(`/products/${product.slug}`, product.updatedAt, 'weekly')),
             ...pages.map((page) => entry(`/p/${page.slug}`, page.updatedAt, 'monthly')),

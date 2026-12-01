@@ -5,6 +5,7 @@ import { jobHtml, jobsIndexHtml, jobSeo, jobsIndexSeo, jobNotFound } from '../ut
 import { loadJobView, liveFilter, landingJobs } from './jobController.js';
 import { resolveLanding, landingContent, landingSeo, landingHtml, landingNotFound } from '../utils/jobLanding.js';
 import { sendShell } from './blogSeoController.js';
+import { isToolOn } from './toolSettingsController.js';
 
 const guard = (fn) => async (req, res, next) => {
     try {
@@ -24,10 +25,17 @@ export const renderJobsIndex = guard(async (req, res) => {
     sendShell(res, 200, { ...jobsIndexSeo(), body: jobsIndexHtml({ jobs, total }) });
 });
 
-// GET /jobs/:slug - a closed job answers 404 so Google drops it
+export const isClosedImported = async (slug) => Boolean(await Job.findOne({ slug: String(slug).slice(0, 160), active: false, hidden: { $ne: true }, sourceType: { $ne: 'employer' } }).select('_id').lean());
+
+// GET /jobs/:slug - a closed job answers 404 (410 for a closed imported job) so Google drops it
 export const renderJob = guard(async (req, res, next) => {
     const v = await loadJobView(req.params.slug);
-    if (!v) return sendShell(res, 404, jobNotFound(req.path)) || next();
+    if (!v) {
+        // A closed imported job is gone for good: 410 (admin switch "closedJobs410"). Anything else, such as an employer job
+        // waiting for review, a hidden job or a slug that never existed, stays 404.
+        if (await isToolOn('closedJobs410') && await isClosedImported(req.params.slug)) return sendShell(res, 410, jobNotFound(req.path)) || next();
+        return sendShell(res, 404, jobNotFound(req.path)) || next();
+    }
     sendShell(res, 200, { ...jobSeo(v.job), body: jobHtml(v) });
 });
 
