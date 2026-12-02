@@ -25,6 +25,9 @@ Disallow: /forgot-password
 Disallow: /reset-password/
 Disallow: /verify-email/
 Disallow: /admin
+# API paths on this host only return the web app page (the real API is on api.primeresumeai.com), so they
+# showed up in Search Console as duplicates (for example the lesson solution download links).
+Disallow: /api/
 
 Sitemap: https://primeresumeai.com/sitemap.xml
 Sitemap: https://primeresumeai.com/sitemap-content.xml
